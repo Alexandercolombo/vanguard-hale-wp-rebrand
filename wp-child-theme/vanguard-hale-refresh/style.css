@@ -1,0 +1,293 @@
+/*
+Theme Name: Vanguard & Hale Brand Refresh
+Theme URI: https://example.invalid/vanguard-hale-concept
+Description: Concept brand-refresh WordPress child theme for a fictional commercial and civil litigation firm (Vanguard & Hale LLP). Applies a locked editorial broadsheet token system, coastal teal gradient bands, and WCAG AAA typography without altering existing permalinks, menus, or content structure.
+Author: Alexander Colombo
+Template: twentytwentyfour
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Text Domain: vanguard-hale-refresh
+*/
+
+:root {
+  /* Approved Brand Guide Color Tokens */
+  --vh-ground: #F7F8F9;
+  --vh-surface: #FFFFFF;
+  --vh-surface-subtle: #EEF2F4;
+  --vh-border: #D6DFE4;
+  --vh-ink-primary: #0E2433;
+  --vh-ink-secondary: #2F4452;
+  --vh-accent-teal: #0E6E6E;
+  --vh-accent-deep: #0B5858;
+  --vh-channel-teal: #135D66;
+  --vh-seafoam: #E4F1F2;
+
+  /* Approved Gradient Bands */
+  --vh-gradient-maritime: linear-gradient(135deg, #0E2433 0%, #135D66 100%);
+  --vh-gradient-rule: linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%);
+
+  /* Editorial Broadsheet Typography */
+  --vh-font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --vh-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vh-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Responsive Type Scale */
+  --vh-text-hero: clamp(2.5rem, 4.6vw, 4.25rem);
+  --vh-text-h1: clamp(2rem, 3.2vw, 2.85rem);
+  --vh-text-h2: clamp(1.5rem, 2.2vw, 2rem);
+  --vh-text-h3: 1.25rem;
+  --vh-text-lead: 1.125rem;
+  --vh-text-body: 1rem;
+  --vh-text-small: 0.875rem;
+  --vh-text-caption: 0.8125rem;
+
+  /* Geometry and Focus Tokens */
+  --vh-radius: 4px;
+  --vh-focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 5px #0E6E6E;
+  --vh-container-max: 1200px;
+}
+
+/* Base Document Defaults (WCAG AAA 14.98:1 Primary Ink on Cool Alabaster) */
+html {
+  background-color: var(--vh-ground);
+  color: var(--vh-ink-primary);
+  font-family: var(--vh-font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--vh-accent-teal) var(--vh-surface-subtle);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background-color: var(--vh-accent-teal);
+  color: var(--vh-surface);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vh-surface-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vh-accent-teal);
+  border: 2px solid var(--vh-surface-subtle);
+  border-radius: var(--vh-radius);
+}
+
+body {
+  margin: 0;
+  background-color: var(--vh-ground);
+  color: var(--vh-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Broadsheet Headings */
+h1, h2, h3, h4,
+.wp-block-heading {
+  font-family: var(--vh-font-display);
+  color: var(--vh-ink-primary);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+h1 {
+  font-size: var(--vh-text-h1);
+}
+
+h2 {
+  font-size: var(--vh-text-h2);
+}
+
+h3 {
+  font-size: var(--vh-text-h3);
+  line-height: 1.3;
+}
+
+p, li {
+  color: var(--vh-ink-secondary);
+  font-size: var(--vh-text-body);
+}
+
+/* Accessible Inline Links (WCAG AAA 8.23:1 on White, 7.74:1 on Ground) */
+a {
+  color: var(--vh-accent-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+a:hover {
+  color: var(--vh-ink-primary);
+}
+
+/* High-Visibility Keyboard Focus Rings (Preserves Forced-Colors Outline) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.wp-block-button__link:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--vh-focus-ring);
+  border-radius: var(--vh-radius);
+}
+
+/* Editorial Broadsheet Hero: Oversized Display Above Wide Framed Media */
+.vh-broadsheet-hero {
+  max-width: var(--vh-container-max);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem 2.5rem;
+}
+
+.vh-broadsheet-hero__title {
+  font-family: var(--vh-font-display);
+  font-size: var(--vh-text-hero);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--vh-ink-primary);
+  margin: 0 0 1.5rem;
+}
+
+.vh-broadsheet-hero__media {
+  margin-top: 2rem;
+  background-color: var(--vh-surface);
+  border: 1px solid var(--vh-border);
+  border-radius: var(--vh-radius);
+  padding: 0.75rem;
+}
+
+.vh-broadsheet-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--vh-radius) - 1px);
+  object-fit: cover;
+}
+
+/* Approved Surface & Coastal Teal Gradient Band Utilities */
+.vh-surface-card {
+  background-color: var(--vh-surface);
+  border: 1px solid var(--vh-border);
+  border-radius: var(--vh-radius);
+  padding: 1.75rem;
+}
+
+.vh-band-maritime {
+  background: var(--vh-gradient-maritime);
+  color: var(--vh-surface);
+  border-radius: var(--vh-radius);
+}
+
+.vh-band-maritime h1,
+.vh-band-maritime h2,
+.vh-band-maritime h3,
+.vh-band-maritime p {
+  color: var(--vh-surface);
+}
+
+.vh-band-maritime .vh-band-caption {
+  color: var(--vh-seafoam);
+}
+
+.vh-accent-rule {
+  height: 2px;
+  width: 100%;
+  background: var(--vh-gradient-rule);
+  border: 0;
+}
+
+/* Primary & Secondary Editorial Buttons (6.04:1 AA on Teal, 15.92:1 AAA on Hover) */
+.vh-btn-primary,
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--vh-accent-teal);
+  color: var(--vh-surface);
+  border: 1px solid var(--vh-accent-teal);
+  border-radius: var(--vh-radius);
+  padding: 0.75rem 1.35rem;
+  font-family: var(--vh-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.vh-btn-primary:hover,
+.wp-block-button__link:hover {
+  background-color: var(--vh-ink-primary);
+  border-color: var(--vh-ink-primary);
+  color: var(--vh-surface);
+}
+
+.vh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--vh-surface);
+  color: var(--vh-ink-primary);
+  border: 1px solid var(--vh-border);
+  border-radius: var(--vh-radius);
+  padding: 0.75rem 1.35rem;
+  font-family: var(--vh-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vh-btn-secondary:hover {
+  border-color: var(--vh-ink-primary);
+  background-color: var(--vh-surface-subtle);
+}
+
+/* Practice Area Index Rows */
+.vh-practice-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--vh-border);
+}
+
+.vh-practice-row:last-child {
+  border-bottom: 1px solid var(--vh-border);
+}
+
+/* Normalize Legacy Page-Builder Inline Colors Without Removing Content */
+.vh-refresh-active .has-crimson-color,
+.vh-refresh-active [data-vh-legacy-color="crimson"] {
+  color: var(--vh-accent-deep) !important;
+}
+
+.vh-refresh-active .has-legacy-grey-background-color,
+.vh-refresh-active [data-vh-legacy-bg="muddy-grey"] {
+  background-color: var(--vh-surface-subtle) !important;
+  color: var(--vh-ink-primary) !important;
+}
+
+@media (max-width: 782px) {
+  .vh-practice-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

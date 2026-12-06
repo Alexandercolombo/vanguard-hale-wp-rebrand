@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1600, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Slide 2 | Brand Token System &amp; WCAG AAA Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vh-ground: #F7F8F9;
+      --vh-surface: #FFFFFF;
+      --vh-surface-subtle: #EEF2F4;
+      --vh-border: #D6DFE4;
+      --vh-ink-primary: #0E2433;
+      --vh-ink-secondary: #2F4452;
+      --vh-accent-teal: #0E6E6E;
+      --vh-accent-deep: #0B5858;
+      --vh-channel-teal: #135D66;
+      --vh-seafoam: #E4F1F2;
+      --vh-gradient-maritime: linear-gradient(135deg, #0E2433 0%, #135D66 100%);
+      --vh-gradient-rule: linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%);
+      --vh-font-display: 'Newsreader', Georgia, serif;
+      --vh-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --vh-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --vh-radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background-color: var(--vh-accent-teal);
+      color: var(--vh-surface);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background-color: var(--vh-ground);
+      color: var(--vh-ink-primary);
+      font-family: var(--vh-font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-color: var(--vh-accent-teal) var(--vh-surface-subtle);
+    }
+
+    .slide {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      padding: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .top-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--vh-gradient-rule);
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--vh-border);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-lockup__name {
+      font-family: var(--vh-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--vh-font-mono);
+      font-size: 13px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .meta-pill {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 4px 10px;
+      color: var(--vh-ink-primary);
+      font-weight: 500;
+    }
+
+    .slide-head {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .slide-head h1 {
+      font-family: var(--vh-font-display);
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--vh-ink-primary);
+      margin: 0;
+    }
+
+    .slide-head p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--vh-ink-secondary);
+    }
+
+    /* Main Asymmetric Two-Column System Grid */
+    .system-grid {
+      display: grid;
+      grid-template-columns: 640px 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .panel h2 {
+      font-family: var(--vh-font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+      margin: 0 0 16px;
+      line-height: 1.15;
+    }
+
+    /* Swatch Ledger */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .swatch-item {
+      border-top: 1px solid var(--vh-border);
+      padding-top: 10px;
+    }
+
+    .swatch-bar {
+      height: 44px;
+      border-radius: var(--vh-radius);
+      border: 1px solid rgba(14, 36, 51, 0.16);
+      margin-bottom: 8px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+      margin: 0 0 2px;
+    }
+
+    .swatch-hex {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: var(--vh-ink-secondary);
+      margin: 0;
+    }
+
+    .gradient-strip {
+      background: var(--vh-gradient-maritime);
+      border-radius: var(--vh-radius);
+      padding: 16px 20px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .gradient-strip__title {
+      font-family: var(--vh-font-display);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .gradient-strip__code {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: var(--vh-seafoam);
+    }
+
+    /* Typography Ledger */
+    .type-rows {
+      border-top: 1px solid var(--vh-ink-primary);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--vh-border);
+    }
+
+    .type-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .type-sample-display {
+      font-family: var(--vh-font-display);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+    }
+
+    .type-sample-body {
+      font-family: var(--vh-font-body);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+    }
+
+    .type-sample-mono {
+      font-family: var(--vh-font-mono);
+      font-size: 13.5px;
+      color: var(--vh-accent-deep);
+    }
+
+    .type-spec {
+      font-family: var(--vh-font-mono);
+      font-size: 11.5px;
+      color: var(--vh-ink-secondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Right Panel: Contrast Table + theme.json Lock */
+    .contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .contrast-table th,
+    .contrast-table td {
+      padding: 10px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--vh-border);
+      font-size: 13px;
+    }
+
+    .contrast-table th {
+      background-color: var(--vh-surface-subtle);
+      color: var(--vh-ink-primary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .contrast-table td {
+      color: var(--vh-ink-secondary);
+    }
+
+    .chip-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: var(--vh-ink-primary);
+    }
+
+    .chip {
+      width: 13px;
+      height: 13px;
+      border-radius: 2px;
+      border: 1px solid rgba(14, 36, 51, 0.25);
+      display: inline-block;
+    }
+
+    .ratio-val {
+      font-family: var(--vh-font-mono);
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .grade-aaa,
+    .grade-aa,
+    .grade-fail {
+      display: inline-block;
+      font-family: var(--vh-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--vh-radius);
+    }
+
+    .grade-aaa { background-color: #0E2433; color: #FFFFFF; }
+    .grade-aa { background-color: #0E6E6E; color: #FFFFFF; }
+    .grade-fail { background-color: #8C232C; color: #FFFFFF; }
+
+    /* Code Governance Block */
+    .code-panel {
+      background-color: var(--vh-ink-primary);
+      color: #FFFFFF;
+      border-radius: var(--vh-radius);
+      padding: 18px 20px;
+      font-family: var(--vh-font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .code-panel__head {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(228, 241, 242, 0.2);
+      color: var(--vh-seafoam);
+      font-size: 11.5px;
+    }
+
+    .code-panel pre {
+      margin: 0;
+      white-space: pre;
+      color: #FFFFFF;
+    }
+
+    .code-key { color: #9ED8DC; }
+    .code-val { color: #FFFFFF; font-weight: 600; }
+
+    .slide-foot {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .slide-foot__mono {
+      font-family: var(--vh-font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-rule"></div>
+
+    <div class="slide-meta">
+      <div class="brand-lockup">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="8" fill="#0E2433" />
+          <rect x="0" y="56" width="64" height="8" fill="#0E6E6E" />
+          <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
+        </svg>
+        <span class="brand-lockup__name">Vanguard &amp; Hale LLP</span>
+      </div>
+      <div class="meta-right">
+        <span class="meta-pill">Brand Token System &amp; Accessibility Verification</span>
+        <span>SLIDE 02 / 03</span>
+      </div>
+    </div>
+
+    <div class="slide-head">
+      <h1>Locked Brand Tokens &amp; Verified WCAG AAA Contrast.</h1>
+      <p>Every palette swatch, fluid clamp() heading scale, and 4px border radius is codified in brand-tokens.json and enforced inside WordPress through theme.json v3.</p>
+    </div>
+
+    <div class="system-grid">
+      <!-- LEFT PANEL: PALETTE + TYPOGRAPHY -->
+      <div class="panel">
+        <div>
+          <h2>Approved Palette &amp; Gradient Tokens</h2>
+          <div class="swatch-grid">
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#F7F8F9;"></div>
+              <p class="swatch-name">Cool Alabaster</p>
+              <p class="swatch-hex">#F7F8F9 | Ground</p>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#FFFFFF;"></div>
+              <p class="swatch-name">Paper White</p>
+              <p class="swatch-hex">#FFFFFF | Surface</p>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#0E2433;"></div>
+              <p class="swatch-name">Maritime Slate</p>
+              <p class="swatch-hex">#0E2433 | Ink</p>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#2F4452;"></div>
+              <p class="swatch-name">Weathered Slate</p>
+              <p class="swatch-hex">#2F4452 | Body</p>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#0E6E6E;"></div>
+              <p class="swatch-name">Coastal Teal</p>
+              <p class="swatch-hex">#0E6E6E | CTA</p>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-bar" style="background:#0B5858;"></div>
+              <p class="swatch-name">Deep Coastal</p>
+              <p class="swatch-hex">#0B5858 | Link</p>
+            </div>
+          </div>
+
+          <div class="gradient-strip">
+            <span class="gradient-strip__title">Maritime Band Gradient</span>
+            <span class="gradient-strip__code">linear-gradient(135deg, #0E2433, #135D66)</span>
+          </div>
+        </div>
+
+        <div>
+          <h2>Editorial Broadsheet Typography</h2>
+          <div class="type-rows">
+            <div class="type-row">
+              <span class="type-sample-display">Newsreader Display</span>
+              <span class="type-spec">500 | clamp(2.5rem, 4.6vw, 4.25rem)</span>
+            </div>
+            <div class="type-row">
+              <span class="type-sample-body">Plus Jakarta Sans Body Prose</span>
+              <span class="type-spec">400 / 600 | 16px | line-height 1.65</span>
+            </div>
+            <div class="type-row">
+              <span class="type-sample-mono">JetBrains Mono | 15.92:1 | 4px</span>
+              <span class="type-spec">500 | tabular-nums | metadata</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: WCAG 2.1 MATRIX + THEME.JSON -->
+      <div class="panel">
+        <div>
+          <h2>Computed WCAG 2.1 Luminance Matrix</h2>
+          <table class="contrast-table">
+            <thead>
+              <tr>
+                <th>Surface &amp; Foreground Pair</th>
+                <th>Hex Pair</th>
+                <th>Ratio</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Maritime Slate on Paper White</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#0E2433;"></span>#0E2433 / <span class="chip" style="background:#FFFFFF;"></span>#FFFFFF</span></td>
+                <td class="ratio-val">15.92:1</td>
+                <td><span class="grade-aaa">AAA PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Maritime Slate on Cool Alabaster</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#0E2433;"></span>#0E2433 / <span class="chip" style="background:#F7F8F9;"></span>#F7F8F9</span></td>
+                <td class="ratio-val">14.98:1</td>
+                <td><span class="grade-aaa">AAA PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Weathered Slate on Cool Alabaster</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#2F4452;"></span>#2F4452 / <span class="chip" style="background:#F7F8F9;"></span>#F7F8F9</span></td>
+                <td class="ratio-val">9.54:1</td>
+                <td><span class="grade-aaa">AAA PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Deep Coastal Link on Paper White</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#0B5858;"></span>#0B5858 / <span class="chip" style="background:#FFFFFF;"></span>#FFFFFF</span></td>
+                <td class="ratio-val">8.23:1</td>
+                <td><span class="grade-aaa">AAA PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Paper White on Channel Teal End</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#FFFFFF;"></span>#FFFFFF / <span class="chip" style="background:#135D66;"></span>#135D66</span></td>
+                <td class="ratio-val">7.54:1</td>
+                <td><span class="grade-aaa">AAA PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Paper White on Coastal Teal CTA</strong></td>
+                <td><span class="chip-pair"><span class="chip" style="background:#FFFFFF;"></span>#FFFFFF / <span class="chip" style="background:#0E6E6E;"></span>#0E6E6E</span></td>
+                <td class="ratio-val">6.04:1</td>
+                <td><span class="grade-aa">AA PASS</span></td>
+              </tr>
+              <tr>
+                <td>Retired Legacy Grey on Muddy Panel</td>
+                <td><span class="chip-pair"><span class="chip" style="background:#7A7A7A;"></span>#7A7A7A / <span class="chip" style="background:#E5E5E5;"></span>#E5E5E5</span></td>
+                <td class="ratio-val">3.41:1</td>
+                <td><span class="grade-fail">RETIRED FAIL</span></td>
+              </tr>
+              <tr>
+                <td>Retired Legacy White on Crimson CTA</td>
+                <td><span class="chip-pair"><span class="chip" style="background:#FFFFFF;"></span>#FFFFFF / <span class="chip" style="background:#CC5A60;"></span>#CC5A60</span></td>
+                <td class="ratio-val">4.04:1</td>
+                <td><span class="grade-fail">RETIRED FAIL</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel__head">
+            <span>wp-child-theme/vanguard-hale-refresh/theme.json (v3 Editor Lock)</span>
+            <span>Zero off-brand drift</span>
+          </div>
+<pre>{
+  <span class="code-key">"version"</span>: <span class="code-val">3</span>,
+  <span class="code-key">"settings"</span>: {
+    <span class="code-key">"color"</span>: { <span class="code-key">"custom"</span>: <span class="code-val">false</span>, <span class="code-key">"defaultPalette"</span>: <span class="code-val">false</span>, <span class="code-key">"defaultGradients"</span>: <span class="code-val">false</span> },
+    <span class="code-key">"typography"</span>: { <span class="code-key">"customFontSize"</span>: <span class="code-val">false</span>, <span class="code-key">"defaultFontSizes"</span>: <span class="code-val">false</span> }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>All 13 refreshed token pairs mathematically verified via automated WCAG 2.1 luminance tests (tests/verify.mjs).</span>
+      <span class="slide-foot__mono">brand-tokens.json | theme.json v3</span>
+    </div>
+  </div>
+</body>
+</html>

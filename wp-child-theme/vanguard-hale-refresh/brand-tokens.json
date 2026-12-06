@@ -1,0 +1,245 @@
+{
+  "specimen": {
+    "name": "Vanguard & Hale LLP",
+    "status": "Fictional commercial and civil litigation practice (concept brand-refresh specimen)",
+    "archetype": "High-Contrast Editorial Broadsheet",
+    "schemaVersion": "1.0.0"
+  },
+  "colors": {
+    "ground": {
+      "hex": "#F7F8F9",
+      "name": "Cool Alabaster",
+      "usage": "Primary page canvas and editorial broadsheet background"
+    },
+    "surface": {
+      "hex": "#FFFFFF",
+      "name": "Paper White",
+      "usage": "Cards, practice index rows, tables, and framed photography mats"
+    },
+    "surfaceSubtle": {
+      "hex": "#EEF2F4",
+      "name": "Harbor Mist",
+      "usage": "Muted metadata bands, callout wells, and alternating table stripes"
+    },
+    "border": {
+      "hex": "#D6DFE4",
+      "name": "Ledger Rule",
+      "usage": "Crisp 1px hairline rules and structural dividers"
+    },
+    "inkPrimary": {
+      "hex": "#0E2433",
+      "name": "Deep Maritime Slate",
+      "usage": "Primary headlines, body prose, navigation, and brand wordmark"
+    },
+    "inkSecondary": {
+      "hex": "#2F4452",
+      "name": "Weathered Slate",
+      "usage": "Secondary body prose, secondary metadata, and table headers"
+    },
+    "accentPrimary": {
+      "hex": "#0E6E6E",
+      "name": "Refined Coastal Teal",
+      "usage": "Primary action buttons, active states, focus rings, and accent rules"
+    },
+    "accentDeep": {
+      "hex": "#0B5858",
+      "name": "Deep Coastal Teal",
+      "usage": "Inline editorial text links and hover states at WCAG AAA contrast"
+    },
+    "gradientEnd": {
+      "hex": "#135D66",
+      "name": "Channel Teal",
+      "usage": "Upper stop of the maritime slate to coastal teal band gradient"
+    },
+    "onDarkTint": {
+      "hex": "#E4F1F2",
+      "name": "Seafoam Paper",
+      "usage": "Secondary metadata and quiet labels on dark slate and teal bands"
+    }
+  },
+  "gradients": {
+    "maritimeBand": {
+      "css": "linear-gradient(135deg, #0E2433 0%, #135D66 100%)",
+      "start": "#0E2433",
+      "end": "#135D66",
+      "usage": "Executive consultation banners, footer anchors, and editorial pull-quotes"
+    },
+    "coastalRule": {
+      "css": "linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%)",
+      "start": "#0E2433",
+      "end": "#135D66",
+      "usage": "2px top accent bars and section divider highlights"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Newsreader",
+      "fallback": "Georgia, 'Times New Roman', serif",
+      "weights": [400, 500, 600],
+      "usage": "Broadsheet headlines, section titles, pull-quotes, and firm wordmark"
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
+      "fallback": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weights": [400, 500, 600, 700],
+      "usage": "Body prose, navigation, buttons, structured lists, and UI labels"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallback": "ui-monospace, SFMono-Regular, Menlo, monospace",
+      "weights": [400, 500, 600],
+      "usage": "Hex tokens, URL slugs, WCAG contrast readouts, and QA metadata"
+    },
+    "scale": {
+      "displayHero": "clamp(2.5rem, 4.6vw, 4.25rem)",
+      "heading1": "clamp(2rem, 3.2vw, 2.85rem)",
+      "heading2": "clamp(1.5rem, 2.2vw, 2rem)",
+      "heading3": "1.25rem",
+      "bodyLead": "1.125rem",
+      "body": "1rem",
+      "small": "0.875rem",
+      "caption": "0.8125rem"
+    }
+  },
+  "radii": {
+    "base": "4px",
+    "pill": "9999px"
+  },
+  "contrastPairs": [
+    {
+      "id": "body-ink-on-surface",
+      "label": "Primary Slate Ink on Paper White",
+      "category": "body",
+      "foreground": "#0E2433",
+      "background": "#FFFFFF",
+      "declaredRatio": 15.92,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-ink-on-ground",
+      "label": "Primary Slate Ink on Cool Alabaster",
+      "category": "body",
+      "foreground": "#0E2433",
+      "background": "#F7F8F9",
+      "declaredRatio": 14.98,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-ink-on-subtle",
+      "label": "Primary Slate Ink on Harbor Mist",
+      "category": "body",
+      "foreground": "#0E2433",
+      "background": "#EEF2F4",
+      "declaredRatio": 14.14,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-secondary-on-surface",
+      "label": "Weathered Slate Body on Paper White",
+      "category": "body",
+      "foreground": "#2F4452",
+      "background": "#FFFFFF",
+      "declaredRatio": 10.15,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-secondary-on-ground",
+      "label": "Weathered Slate Body on Cool Alabaster",
+      "category": "body",
+      "foreground": "#2F4452",
+      "background": "#F7F8F9",
+      "declaredRatio": 9.54,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-link-on-surface",
+      "label": "Deep Coastal Teal Link on Paper White",
+      "category": "body",
+      "foreground": "#0B5858",
+      "background": "#FFFFFF",
+      "declaredRatio": 8.23,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-link-on-ground",
+      "label": "Deep Coastal Teal Link on Cool Alabaster",
+      "category": "body",
+      "foreground": "#0B5858",
+      "background": "#F7F8F9",
+      "declaredRatio": 7.74,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-white-on-slate",
+      "label": "Paper White Text on Maritime Slate Band Start",
+      "category": "body",
+      "foreground": "#FFFFFF",
+      "background": "#0E2433",
+      "declaredRatio": 15.92,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "body-white-on-gradient-end",
+      "label": "Paper White Text on Channel Teal Band End",
+      "category": "body",
+      "foreground": "#FFFFFF",
+      "background": "#135D66",
+      "declaredRatio": 7.54,
+      "standard": "WCAG AAA"
+    },
+    {
+      "id": "ui-white-on-teal-cta",
+      "label": "Paper White Label on Coastal Teal Button",
+      "category": "ui",
+      "foreground": "#FFFFFF",
+      "background": "#0E6E6E",
+      "declaredRatio": 6.04,
+      "standard": "WCAG AA"
+    },
+    {
+      "id": "ui-teal-accent-on-surface",
+      "label": "Coastal Teal Accent on Paper White",
+      "category": "accent",
+      "foreground": "#0E6E6E",
+      "background": "#FFFFFF",
+      "declaredRatio": 6.04,
+      "standard": "WCAG AA"
+    },
+    {
+      "id": "ui-teal-accent-on-ground",
+      "label": "Coastal Teal Accent on Cool Alabaster",
+      "category": "accent",
+      "foreground": "#0E6E6E",
+      "background": "#F7F8F9",
+      "declaredRatio": 5.68,
+      "standard": "WCAG AA"
+    },
+    {
+      "id": "ui-seafoam-on-gradient-end",
+      "label": "Seafoam Paper Caption on Channel Teal Band End",
+      "category": "ui",
+      "foreground": "#E4F1F2",
+      "background": "#135D66",
+      "declaredRatio": 6.52,
+      "standard": "WCAG AA"
+    }
+  ],
+  "legacyComparison": [
+    {
+      "id": "legacy-muted-copy",
+      "label": "Legacy Grey Body on Muddy Panel",
+      "foreground": "#7A7A7A",
+      "background": "#E5E5E5",
+      "declaredRatio": 3.41,
+      "status": "FAIL (below 4.5:1)"
+    },
+    {
+      "id": "legacy-button",
+      "label": "Legacy White Label on Washed Crimson CTA",
+      "foreground": "#FFFFFF",
+      "background": "#CC5A60",
+      "declaredRatio": 4.04,
+      "status": "FAIL (below 4.5:1)"
+    }
+  ]
+}

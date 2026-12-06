@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1600, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Slide 3 | Staging-First Rebrand Process &amp; Client Handoff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vh-ground: #F7F8F9;
+      --vh-surface: #FFFFFF;
+      --vh-surface-subtle: #EEF2F4;
+      --vh-border: #D6DFE4;
+      --vh-ink-primary: #0E2433;
+      --vh-ink-secondary: #2F4452;
+      --vh-accent-teal: #0E6E6E;
+      --vh-accent-deep: #0B5858;
+      --vh-channel-teal: #135D66;
+      --vh-seafoam: #E4F1F2;
+      --vh-gradient-maritime: linear-gradient(135deg, #0E2433 0%, #135D66 100%);
+      --vh-gradient-rule: linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%);
+      --vh-font-display: 'Newsreader', Georgia, serif;
+      --vh-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --vh-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --vh-radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background-color: var(--vh-accent-teal);
+      color: var(--vh-surface);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background-color: var(--vh-ground);
+      color: var(--vh-ink-primary);
+      font-family: var(--vh-font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-color: var(--vh-accent-teal) var(--vh-surface-subtle);
+    }
+
+    .slide {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      padding: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .top-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--vh-gradient-rule);
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--vh-border);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-lockup__name {
+      font-family: var(--vh-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--vh-font-mono);
+      font-size: 13px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .meta-pill {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 4px 10px;
+      color: var(--vh-ink-primary);
+      font-weight: 500;
+    }
+
+    .slide-head {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+
+    .slide-head h1 {
+      font-family: var(--vh-font-display);
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--vh-ink-primary);
+      margin: 0;
+    }
+
+    .slide-head p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--vh-ink-secondary);
+    }
+
+    /* 4-Stage Workflow Diagram Surface */
+    .workflow-surface {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .step-col {
+      border-top: 2px solid var(--vh-ink-primary);
+      padding-top: 12px;
+    }
+
+    .step-col--accent {
+      border-top-color: var(--vh-accent-teal);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .step-num {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--vh-accent-deep);
+    }
+
+    .step-col h2 {
+      font-family: var(--vh-font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+
+    .step-col p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--vh-ink-secondary);
+    }
+
+    /* Bottom Two-Column Audit + Handoff */
+    .handoff-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .panel h2 {
+      font-family: var(--vh-font-display);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+      margin: 0 0 14px;
+      line-height: 1.15;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .audit-table th,
+    .audit-table td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--vh-border);
+      font-size: 13.5px;
+    }
+
+    .audit-table th {
+      background-color: var(--vh-surface-subtle);
+      color: var(--vh-ink-primary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .audit-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .audit-slug {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: var(--vh-ink-primary);
+    }
+
+    .status-ok {
+      font-family: var(--vh-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #0E2433;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: var(--vh-radius);
+      white-space: nowrap;
+    }
+
+    .status-updated {
+      font-family: var(--vh-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #0E6E6E;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: var(--vh-radius);
+      white-space: nowrap;
+    }
+
+    /* Viewport QA Rows */
+    .qa-rows {
+      border-top: 1px solid var(--vh-ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .qa-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--vh-border);
+      font-size: 13.5px;
+    }
+
+    .qa-vp {
+      font-family: var(--vh-font-mono);
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .qa-desc {
+      color: var(--vh-ink-secondary);
+    }
+
+    .qa-pass {
+      font-family: var(--vh-font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--vh-accent-deep);
+    }
+
+    /* Sign-Off Guarantee Band */
+    .rollback-band {
+      background: var(--vh-gradient-maritime);
+      border-radius: var(--vh-radius);
+      padding: 20px 22px;
+      color: #FFFFFF;
+    }
+
+    .rollback-band h3 {
+      font-family: var(--vh-font-display);
+      font-size: 21px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+
+    .rollback-band p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--vh-seafoam);
+    }
+
+    .slide-foot {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .slide-foot__mono {
+      font-family: var(--vh-font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-rule"></div>
+
+    <div class="slide-meta">
+      <div class="brand-lockup">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="8" fill="#0E2433" />
+          <rect x="0" y="56" width="64" height="8" fill="#0E6E6E" />
+          <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
+        </svg>
+        <span class="brand-lockup__name">Vanguard &amp; Hale LLP</span>
+      </div>
+      <div class="meta-right">
+        <span class="meta-pill">Staging-First Delivery &amp; Client Sign-Off</span>
+        <span>SLIDE 03 / 03</span>
+      </div>
+    </div>
+
+    <div class="slide-head">
+      <h1>Zero-Downtime Staging Rebrand &amp; Plain-English Handoff.</h1>
+      <p>Every visual change is built, audited across breakpoints, and signed off on a private staging clone before activating the child theme on production.</p>
+    </div>
+
+    <div class="workflow-surface">
+      <div class="workflow-steps">
+        <div class="step-col">
+          <div class="step-head">
+            <span class="step-num">STAGE 01</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#0E6E6E" stroke-width="1.5" aria-hidden="true">
+              <polyline points="4 10 8 14 16 6" />
+            </svg>
+          </div>
+          <h2>Staging Clone &amp; Baseline</h2>
+          <p>Snapshot production database, active menus, XML sitemap, and all permalink slugs into an isolated staging environment.</p>
+        </div>
+        <div class="step-col step-col--accent">
+          <div class="step-head">
+            <span class="step-num">STAGE 02</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#0E6E6E" stroke-width="1.5" aria-hidden="true">
+              <polyline points="4 10 8 14 16 6" />
+            </svg>
+          </div>
+          <h2>Child Theme &amp; Token Lock</h2>
+          <p>Apply style.css, theme.json v3 presets, SVG favicon/OpenGraph tags, and legacy inline style cleanup without editing posts.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-head">
+            <span class="step-num">STAGE 03</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#0E6E6E" stroke-width="1.5" aria-hidden="true">
+              <polyline points="4 10 8 14 16 6" />
+            </svg>
+          </div>
+          <h2>Responsive &amp; WCAG QA</h2>
+          <p>Verify 1440px, 768px, and 390px viewports, keyboard focus rings, accordion states, and every WCAG 2.1 contrast ratio.</p>
+        </div>
+        <div class="step-col step-col--accent">
+          <div class="step-head">
+            <span class="step-num">STAGE 04</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#0E6E6E" stroke-width="1.5" aria-hidden="true">
+              <polyline points="4 10 8 14 16 6" />
+            </svg>
+          </div>
+          <h2>Sign-Off &amp; Clean Cutover</h2>
+          <p>Deliver plain-English sign-off report, activate child theme during low traffic, flush page cache, and verify HTTP 200 parity.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="handoff-grid">
+      <!-- LEFT PANEL: URL & SEO PRESERVATION TABLE -->
+      <div class="panel">
+        <div>
+          <h2>URL, Navigation &amp; SEO Continuity Audit</h2>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Site Component</th>
+                <th>Route / Scope</th>
+                <th>Handoff State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Practice Area Hub &amp; 5 Child Pages</strong></td>
+                <td class="audit-slug">/practice-areas/*</td>
+                <td><span class="status-ok">100% PRESERVED</span></td>
+              </tr>
+              <tr>
+                <td><strong>Attorney Directory &amp; 4 Bios</strong></td>
+                <td class="audit-slug">/attorneys/*</td>
+                <td><span class="status-ok">100% PRESERVED</span></td>
+              </tr>
+              <tr>
+                <td><strong>Insights, FAQ &amp; Firm Overview</strong></td>
+                <td class="audit-slug">/insights/ | /firm-overview/</td>
+                <td><span class="status-ok">100% PRESERVED</span></td>
+              </tr>
+              <tr>
+                <td><strong>Canonicals, Redirects &amp; Sitemap</strong></td>
+                <td class="audit-slug">Zero rewrite rules altered</td>
+                <td><span class="status-ok">100% PRESERVED</span></td>
+              </tr>
+              <tr>
+                <td><strong>Legacy Inline Page-Builder Hexes</strong></td>
+                <td class="audit-slug">the_content render filter</td>
+                <td><span class="status-updated">NORMALIZED</span></td>
+              </tr>
+              <tr>
+                <td><strong>SVG Monogram, Favicon &amp; OG Meta</strong></td>
+                <td class="audit-slug">wp_head safe escaped output</td>
+                <td><span class="status-updated">REFRESHED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: VIEWPORT QA + PLAIN-ENGLISH SIGN-OFF -->
+      <div class="panel">
+        <div>
+          <h2>Multi-Viewport QA &amp; Client Sign-Off</h2>
+          <div class="qa-rows">
+            <div class="qa-row">
+              <span class="qa-vp">Desktop 1440</span>
+              <span class="qa-desc">Broadsheet hero geometry, 4-col ledger strip, ledger index alignment</span>
+              <span class="qa-pass">VERIFIED</span>
+            </div>
+            <div class="qa-row">
+              <span class="qa-vp">Tablet 768</span>
+              <span class="qa-desc">Fluid clamp() display scaling, clean single-column hero &amp; FAQ stacking</span>
+              <span class="qa-pass">VERIFIED</span>
+            </div>
+            <div class="qa-row">
+              <span class="qa-vp">Mobile 390</span>
+              <span class="qa-desc">Zero horizontal scroll, 44px+ tap targets, readable 16px body prose</span>
+              <span class="qa-pass">VERIFIED</span>
+            </div>
+            <div class="qa-row">
+              <span class="qa-vp">Keyboard QA</span>
+              <span class="qa-desc">Visible coastal teal :focus-visible rings across tabs, links, details</span>
+              <span class="qa-pass">VERIFIED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rollback-band">
+          <h3>Plain-English Rollback &amp; Maintenance Guarantee</h3>
+          <p>Because all rebrand code lives inside an isolated WordPress child theme (vanguard-hale-refresh) with zero database rewrites or permalink edits, your team retains a single-click rollback path and locked Gutenberg presets for every future post.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>Concept brand-refresh specimen for a fictional law firm (Vanguard &amp; Hale LLP). Demonstrates staging-first WordPress rebranding.</span>
+      <span class="slide-foot__mono">Zero Downtime | Single-Click Rollback</span>
+    </div>
+  </div>
+</body>
+</html>

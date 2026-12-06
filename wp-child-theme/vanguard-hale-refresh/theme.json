@@ -1,0 +1,220 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "custom": false,
+      "customDuotone": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "link": true,
+      "palette": [
+        {
+          "slug": "vh-ground",
+          "color": "#F7F8F9",
+          "name": "Cool Alabaster (Ground)"
+        },
+        {
+          "slug": "vh-surface",
+          "color": "#FFFFFF",
+          "name": "Paper White (Surface)"
+        },
+        {
+          "slug": "vh-surface-subtle",
+          "color": "#EEF2F4",
+          "name": "Harbor Mist (Subtle Surface)"
+        },
+        {
+          "slug": "vh-border",
+          "color": "#D6DFE4",
+          "name": "Ledger Rule (Border)"
+        },
+        {
+          "slug": "vh-ink-primary",
+          "color": "#0E2433",
+          "name": "Deep Maritime Slate (Primary Ink)"
+        },
+        {
+          "slug": "vh-ink-secondary",
+          "color": "#2F4452",
+          "name": "Weathered Slate (Secondary Ink)"
+        },
+        {
+          "slug": "vh-accent-teal",
+          "color": "#0E6E6E",
+          "name": "Refined Coastal Teal (Accent)"
+        },
+        {
+          "slug": "vh-accent-deep",
+          "color": "#0B5858",
+          "name": "Deep Coastal Teal (AAA Link)"
+        },
+        {
+          "slug": "vh-channel-teal",
+          "color": "#135D66",
+          "name": "Channel Teal (Gradient Stop)"
+        },
+        {
+          "slug": "vh-seafoam",
+          "color": "#E4F1F2",
+          "name": "Seafoam Paper (On-Dark Tint)"
+        }
+      ],
+      "gradients": [
+        {
+          "slug": "vh-maritime-band",
+          "gradient": "linear-gradient(135deg, #0E2433 0%, #135D66 100%)",
+          "name": "Maritime Slate to Channel Teal"
+        },
+        {
+          "slug": "vh-coastal-rule",
+          "gradient": "linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%)",
+          "name": "Editorial Coastal Accent Rule"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fontStyle": true,
+      "fontWeight": true,
+      "letterSpacing": false,
+      "lineHeight": true,
+      "textDecoration": true,
+      "textTransform": true,
+      "fontFamilies": [
+        {
+          "slug": "vh-display",
+          "name": "Newsreader (Editorial Display)",
+          "fontFamily": "'Newsreader', Georgia, 'Times New Roman', serif"
+        },
+        {
+          "slug": "vh-body",
+          "name": "Plus Jakarta Sans (Body)",
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        },
+        {
+          "slug": "vh-mono",
+          "name": "JetBrains Mono (Metadata)",
+          "fontFamily": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "caption",
+          "size": "0.8125rem",
+          "name": "Caption (13px)"
+        },
+        {
+          "slug": "small",
+          "size": "0.875rem",
+          "name": "Small (14px)"
+        },
+        {
+          "slug": "body",
+          "size": "1rem",
+          "name": "Body (16px)"
+        },
+        {
+          "slug": "lead",
+          "size": "1.125rem",
+          "name": "Lead Prose (18px)"
+        },
+        {
+          "slug": "h3",
+          "size": "1.25rem",
+          "name": "Subheading (20px)"
+        },
+        {
+          "slug": "h2",
+          "size": "clamp(1.5rem, 2.2vw, 2rem)",
+          "name": "Section Heading"
+        },
+        {
+          "slug": "h1",
+          "size": "clamp(2rem, 3.2vw, 2.85rem)",
+          "name": "Page Title"
+        },
+        {
+          "slug": "display",
+          "size": "clamp(2.5rem, 4.6vw, 4.25rem)",
+          "name": "Broadsheet Display"
+        }
+      ]
+    },
+    "border": {
+      "color": true,
+      "radius": false,
+      "style": false,
+      "width": true
+    },
+    "spacing": {
+      "blockGap": true,
+      "padding": true,
+      "margin": true,
+      "units": ["px", "rem"]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--vh-ground)",
+      "text": "var(--wp--preset--color--vh-ink-primary)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--vh-body)",
+      "fontSize": "var(--wp--preset--font-size--body)",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--vh-ink-primary)"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--vh-display)",
+          "fontWeight": "500",
+          "lineHeight": "1.14"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--vh-accent-deep)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--vh-ink-primary)"
+          }
+        }
+      },
+      "button": {
+        "border": {
+          "radius": "4px"
+        },
+        "color": {
+          "background": "var(--wp--preset--color--vh-accent-teal)",
+          "text": "var(--wp--preset--color--vh-surface)"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--vh-body)",
+          "fontSize": "0.9375rem",
+          "fontWeight": "600"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--vh-ink-primary)",
+            "text": "var(--wp--preset--color--vh-surface)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1600, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>Slide 1 | Vanguard &amp; Hale LLP WordPress Brand Refresh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vh-ground: #F7F8F9;
+      --vh-surface: #FFFFFF;
+      --vh-surface-subtle: #EEF2F4;
+      --vh-border: #D6DFE4;
+      --vh-ink-primary: #0E2433;
+      --vh-ink-secondary: #2F4452;
+      --vh-accent-teal: #0E6E6E;
+      --vh-accent-deep: #0B5858;
+      --vh-channel-teal: #135D66;
+      --vh-seafoam: #E4F1F2;
+      --vh-gradient-maritime: linear-gradient(135deg, #0E2433 0%, #135D66 100%);
+      --vh-gradient-rule: linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%);
+      --vh-font-display: 'Newsreader', Georgia, serif;
+      --vh-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --vh-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --vh-radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background-color: var(--vh-accent-teal);
+      color: var(--vh-surface);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      background-color: var(--vh-ground);
+      color: var(--vh-ink-primary);
+      font-family: var(--vh-font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      scrollbar-color: var(--vh-accent-teal) var(--vh-surface-subtle);
+    }
+
+    .slide {
+      width: 1600px;
+      height: 1200px;
+      overflow: hidden;
+      padding: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background-color: var(--vh-ground);
+    }
+
+    .top-rule {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--vh-gradient-rule);
+    }
+
+    /* Header Strip */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--vh-border);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-lockup__name {
+      font-family: var(--vh-font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--vh-font-mono);
+      font-size: 13px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .meta-pill {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 4px 10px;
+      color: var(--vh-ink-primary);
+      font-weight: 500;
+    }
+
+    /* Broadsheet Headline */
+    .hero-head {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .hero-head h1 {
+      font-family: var(--vh-font-display);
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--vh-ink-primary);
+      margin: 0;
+    }
+
+    .hero-head p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--vh-ink-secondary);
+    }
+
+    /* Comparison Stage */
+    .compare-stage {
+      display: grid;
+      grid-template-columns: 1fr 1.24fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 24px;
+    }
+
+    .frame-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .frame-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .frame-tag-before {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: #8C232C;
+      background-color: #F6E6E7;
+      border: 1px solid #DFB8BC;
+      border-radius: var(--vh-radius);
+      padding: 3px 9px;
+    }
+
+    .frame-tag-after {
+      font-family: var(--vh-font-mono);
+      font-size: 12px;
+      color: #FFFFFF;
+      background-color: var(--vh-accent-teal);
+      border-radius: var(--vh-radius);
+      padding: 3px 9px;
+    }
+
+    /* Left: Legacy Before Frame */
+    .legacy-frame {
+      flex: 1;
+      background-color: #E5E5E5;
+      border: 1px solid #BDBDBD;
+      border-radius: var(--vh-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .browser-bar {
+      height: 34px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--vh-font-mono);
+      font-size: 11px;
+      border-bottom: 1px solid #BDBDBD;
+      background-color: #D6D6D6;
+      color: #3D3D3D;
+    }
+
+    .legacy-header {
+      background-color: #8C232C;
+      border-bottom: 4px solid #59141A;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+    }
+
+    .legacy-header__logo {
+      font-family: 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .legacy-header__nav {
+      display: flex;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .legacy-header__nav span {
+      background-color: #6B1920;
+      padding: 4px 7px;
+      color: #F2D7D9;
+    }
+
+    .legacy-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .legacy-hero {
+      background-color: #D9D9D9;
+      border: 1px solid #B6B6B6;
+      padding: 16px;
+    }
+
+    .legacy-hero h2 {
+      font-family: 'Times New Roman', serif;
+      font-size: 21px;
+      color: #8C232C;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .legacy-hero p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #7A7A7A;
+      margin: 0 0 12px;
+    }
+
+    .legacy-cta {
+      display: inline-block;
+      background-color: #CC5A60;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      text-transform: uppercase;
+    }
+
+    .legacy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .legacy-col {
+      background-color: #F2F2F2;
+      border: 1px solid #C8C8C8;
+      padding: 12px;
+    }
+
+    .legacy-col h3 {
+      font-family: 'Times New Roman', serif;
+      font-size: 14px;
+      color: #8C232C;
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #8C232C;
+    }
+
+    .legacy-col ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #6E6E6E;
+    }
+
+    .legacy-issue-strip {
+      background-color: #F8ECEC;
+      border-top: 1px solid #DFB8BC;
+      padding: 10px 18px;
+      font-family: var(--vh-font-mono);
+      font-size: 11.5px;
+      color: #7A1C24;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Right: After Editorial Broadsheet Frame */
+    .after-frame {
+      flex: 1;
+      background-color: var(--vh-ground);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .after-browser-bar {
+      height: 34px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--vh-font-mono);
+      font-size: 11px;
+      border-bottom: 1px solid var(--vh-border);
+      background-color: var(--vh-surface);
+      color: var(--vh-ink-secondary);
+    }
+
+    .after-nav {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--vh-border);
+      background-color: var(--vh-ground);
+    }
+
+    .after-nav__brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--vh-font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--vh-ink-primary);
+    }
+
+    .after-nav__links {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--vh-ink-primary);
+    }
+
+    .after-body {
+      padding: 20px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .after-hero-title {
+      font-family: var(--vh-font-display);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+      color: var(--vh-ink-primary);
+      margin: 0;
+    }
+
+    .after-hero-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--vh-border);
+    }
+
+    .after-hero-sub p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--vh-ink-secondary);
+      max-width: 44ch;
+    }
+
+    .after-cta {
+      background-color: var(--vh-accent-teal);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--vh-radius);
+      white-space: nowrap;
+    }
+
+    .after-photo-wrap {
+      flex: 1;
+      min-height: 0;
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .after-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .after-footer-strip {
+      background: var(--vh-gradient-maritime);
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--vh-font-mono);
+      font-size: 11.5px;
+    }
+
+    /* Bottom Telemetry Ledger */
+    .telemetry-band {
+      background: var(--vh-gradient-maritime);
+      border-radius: var(--vh-radius);
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      color: #FFFFFF;
+    }
+
+    .telemetry-item {
+      border-top: 1px solid rgba(228, 241, 242, 0.28);
+      padding-top: 10px;
+    }
+
+    .telemetry-item__val {
+      font-family: var(--vh-font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+
+    .telemetry-item__txt {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--vh-seafoam);
+      line-height: 1.4;
+    }
+
+    .slide-foot {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--vh-ink-secondary);
+    }
+
+    .slide-foot__mono {
+      font-family: var(--vh-font-mono);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-rule"></div>
+
+    <div class="slide-meta">
+      <div class="brand-lockup">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="8" fill="#0E2433" />
+          <rect x="0" y="56" width="64" height="8" fill="#0E6E6E" />
+          <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
+        </svg>
+        <span class="brand-lockup__name">Vanguard &amp; Hale LLP</span>
+      </div>
+      <div class="meta-right">
+        <span class="meta-pill">Concept Brand-Refresh Specimen (Fictional Firm)</span>
+        <span>SLIDE 01 / 03</span>
+      </div>
+    </div>
+
+    <div class="hero-head">
+      <h1>WordPress Brand Refresh: Same URLs, Modern Editorial Look.</h1>
+      <p>How an existing commercial law firm WordPress site transitions from a dated, low-contrast template to a locked broadsheet design system through a clean child theme with zero permalink changes.</p>
+    </div>
+
+    <div class="compare-stage">
+      <!-- BEFORE COLUMN -->
+      <div class="frame-col">
+        <div class="frame-label-bar">
+          <span>Before: Legacy Pre-Refresh WordPress Theme</span>
+          <span class="frame-tag-before">3.41:1 Body FAIL | 4.04:1 CTA FAIL</span>
+        </div>
+        <div class="legacy-frame">
+          <div class="browser-bar">
+            <span>/ (legacy-theme)</span>
+            <span>4 primary routes</span>
+          </div>
+          <div class="legacy-header">
+            <span class="legacy-header__logo">VANGUARD &amp; HALE LLP</span>
+            <div class="legacy-header__nav">
+              <span>Practices</span>
+              <span>Attorneys</span>
+              <span>Insights</span>
+              <span>Overview</span>
+            </div>
+          </div>
+          <div class="legacy-body">
+            <div class="legacy-hero">
+              <h2>Commercial and Appellate Counsel Built for Complex Disputes</h2>
+              <p>Legacy boxed layout with muddy grey panels, mixed Arial and Times inline page-builder styles, and failing contrast across body prose and action buttons.</p>
+              <span class="legacy-cta">Review Practice Areas</span>
+            </div>
+            <div class="legacy-grid">
+              <div class="legacy-col">
+                <h3>Practice Areas</h3>
+                <ul>
+                  <li>Commercial Litigation</li>
+                  <li>Antitrust &amp; Competition</li>
+                  <li>Appellate Advocacy</li>
+                  <li>Corporate Governance</li>
+                  <li>Cross-Border Arbitration</li>
+                </ul>
+              </div>
+              <div class="legacy-col">
+                <h3>Attorneys (Fictional)</h3>
+                <ul>
+                  <li>Eleanor Vance, Partner</li>
+                  <li>Marcus Hale, Partner</li>
+                  <li>Nadia Okafor, Partner</li>
+                  <li>David Lindholm, Partner</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="legacy-issue-strip">
+            <span>Unrestricted editor colors</span>
+            <span>Inline builder hex drift</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AFTER COLUMN -->
+      <div class="frame-col">
+        <div class="frame-label-bar">
+          <span>After: Refreshed Editorial Broadsheet Child Theme</span>
+          <span class="frame-tag-after">15.92:1 AAA | theme.json v3 Locked</span>
+        </div>
+        <div class="after-frame">
+          <div class="after-browser-bar">
+            <span>/ (vanguard-hale-refresh child theme)</span>
+            <span>Same 4 routes preserved</span>
+          </div>
+          <div class="after-nav">
+            <div class="after-nav__brand">
+              <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+                <rect width="64" height="64" rx="8" fill="#0E2433" />
+                <rect x="0" y="56" width="64" height="8" fill="#0E6E6E" />
+                <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
+              </svg>
+              <span>Vanguard &amp; Hale</span>
+            </div>
+            <div class="after-nav__links">
+              <span>Practice Areas</span>
+              <span>Attorneys</span>
+              <span>Insights</span>
+              <span>Overview</span>
+            </div>
+          </div>
+          <div class="after-body">
+            <h2 class="after-hero-title">Commercial and appellate counsel built for complex disputes.</h2>
+            <div class="after-hero-sub">
+              <p>Cool alabaster ground, deep maritime slate typography in Newsreader, refined coastal teal actions, and clean framed harbor architecture.</p>
+              <span class="after-cta">Review Practice Index</span>
+            </div>
+            <div class="after-photo-wrap">
+              <img src="./assets/vanguard-hale-office.jpg" alt="Architectural law firm conference room overlooking a coastal harbor" />
+            </div>
+          </div>
+          <div class="after-footer-strip">
+            <span>/practice-areas/ | /attorneys/ | /insights/ | /firm-overview/</span>
+            <span>0 Broken URLs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-band">
+      <div class="telemetry-item">
+        <p class="telemetry-item__val">4 / 4 Routes</p>
+        <p class="telemetry-item__txt">Existing navigation hierarchy and URL slugs preserved verbatim</p>
+      </div>
+      <div class="telemetry-item">
+        <p class="telemetry-item__val">15.92:1 AAA</p>
+        <p class="telemetry-item__txt">Verified WCAG 2.1 primary text contrast on white surface</p>
+      </div>
+      <div class="telemetry-item">
+        <p class="telemetry-item__val">theme.json v3</p>
+        <p class="telemetry-item__txt">Locked Gutenberg color and typography presets prevent drift</p>
+      </div>
+      <div class="telemetry-item">
+        <p class="telemetry-item__val">Staging-First</p>
+        <p class="telemetry-item__txt">Approved on private staging before zero-downtime cutover</p>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>Concept brand-refresh specimen for a fictional law firm (Vanguard &amp; Hale LLP). Built to demonstrate staging-first WordPress rebranding.</span>
+      <span class="slide-foot__mono">wp-child-theme/vanguard-hale-refresh</span>
+    </div>
+  </div>
+</body>
+</html>
