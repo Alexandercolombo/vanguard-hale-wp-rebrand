@@ -160,6 +160,10 @@ const htmlFiles = [
 
 check('preview/assets/vanguard-hale-office.jpg exists', existsRel('preview/assets/vanguard-hale-office.jpg') && fs.statSync(path.join(ROOT, 'preview/assets/vanguard-hale-office.jpg')).size > 10000);
 check('slides/assets/vanguard-hale-office.jpg exists', existsRel('slides/assets/vanguard-hale-office.jpg') && fs.statSync(path.join(ROOT, 'slides/assets/vanguard-hale-office.jpg')).size > 10000);
+check('preview/assets/vanguard-hale-partners.jpg exists', existsRel('preview/assets/vanguard-hale-partners.jpg') && fs.statSync(path.join(ROOT, 'preview/assets/vanguard-hale-partners.jpg')).size > 10000);
+check('slides/assets/vanguard-hale-partners.jpg exists', existsRel('slides/assets/vanguard-hale-partners.jpg') && fs.statSync(path.join(ROOT, 'slides/assets/vanguard-hale-partners.jpg')).size > 10000);
+check('preview/assets/vanguard-hale-library.jpg exists', existsRel('preview/assets/vanguard-hale-library.jpg') && fs.statSync(path.join(ROOT, 'preview/assets/vanguard-hale-library.jpg')).size > 10000);
+check('slides/assets/vanguard-hale-library.jpg exists', existsRel('slides/assets/vanguard-hale-library.jpg') && fs.statSync(path.join(ROOT, 'slides/assets/vanguard-hale-library.jpg')).size > 10000);
 
 for (const file of htmlFiles) {
   const html = readRel(file);
@@ -169,13 +173,21 @@ for (const file of htmlFiles) {
   check(`${file} avoids gradient text clip`, !/background-clip:\s*text/i.test(html));
   check(`${file} avoids one-sided border-left bars`, !/border-left\s*:/i.test(html));
   check(`${file} themes ::selection and tabular-nums`, html.includes('::selection') && html.includes('tabular-nums'));
-  if (file.startsWith('slides/')) {
+  if (file === 'slides/slide-1.html') {
+    check(`${file} locks 1600x1200 full-bleed overflow hidden cover`, html.includes('width: 1600px;') && html.includes('height: 1200px;') && html.includes('overflow: hidden;'));
+  } else if (file.startsWith('slides/')) {
     check(`${file} locks 1600x1200 overflow hidden with 72px padding`, html.includes('width: 1600px;') && html.includes('height: 1200px;') && html.includes('overflow: hidden;') && html.includes('padding: 72px;'));
   }
 }
 
 const previewHtml = readRel('preview/index.html');
+const slide1Html = readRel('slides/slide-1.html');
 check('preview/index.html references ./assets/vanguard-hale-office.jpg', previewHtml.includes('./assets/vanguard-hale-office.jpg'));
+check('preview/index.html references ./assets/vanguard-hale-partners.jpg', previewHtml.includes('./assets/vanguard-hale-partners.jpg'));
+check('preview/index.html references ./assets/vanguard-hale-library.jpg', previewHtml.includes('./assets/vanguard-hale-library.jpg'));
+check('slides/slide-1.html references ./assets/vanguard-hale-office.jpg', slide1Html.includes('./assets/vanguard-hale-office.jpg'));
+check('slides/slide-1.html references ./assets/vanguard-hale-partners.jpg', slide1Html.includes('./assets/vanguard-hale-partners.jpg'));
+check('slides/slide-1.html references ./assets/vanguard-hale-library.jpg', slide1Html.includes('./assets/vanguard-hale-library.jpg'));
 check('preview/index.html includes After, Before, and Staging Handoff tabs', previewHtml.includes('id="panel-after"') && previewHtml.includes('id="panel-before"') && previewHtml.includes('id="panel-handoff"'));
 check('preview/index.html uses proper WAI-ARIA tablist / tab / aria-controls / tabpanel', previewHtml.includes('role="tablist"') && previewHtml.includes('role="tab"') && previewHtml.includes('aria-controls="panel-after"') && previewHtml.includes('role="tabpanel"'));
 check('preview/index.html preserves forced-colors focus outline (zero outline: none)', previewHtml.includes('outline: 2px solid transparent;') && !/outline:\s*none/i.test(previewHtml));

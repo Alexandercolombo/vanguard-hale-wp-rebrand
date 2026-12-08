@@ -22,6 +22,10 @@
       --vh-accent-deep: #0B5858;
       --vh-channel-teal: #135D66;
       --vh-seafoam: #E4F1F2;
+      --vh-navy-deep: #0B1C2C;
+      --vh-navy-surface: #11263B;
+      --vh-ivory: #F8F6F1;
+      --vh-brass: #C6A052;
       --vh-gradient-maritime: linear-gradient(135deg, #0E2433 0%, #135D66 100%);
       --vh-gradient-rule: linear-gradient(90deg, #0E2433 0%, #0E6E6E 65%, #135D66 100%);
       --vh-font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -29,6 +33,7 @@
       --vh-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --vh-radius: 4px;
       --vh-focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 5px #0E6E6E;
+      --vh-focus-ring-dark: 0 0 0 3px #0B1C2C, 0 0 0 5px #E4F1F2;
     }
 
     *, *::before, *::after {
@@ -207,8 +212,8 @@
        PANEL 1: AFTER (REFRESHED EDITORIAL BROADSHEET BRAND)
        ============================================================ */
     .firm-header {
-      background-color: var(--vh-ground);
-      border-bottom: 1px solid var(--vh-border);
+      background-color: var(--vh-navy-deep);
+      border-bottom: 1px solid rgba(228, 241, 242, 0.12);
     }
 
     .firm-header__inner {
@@ -216,8 +221,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding-top: 22px;
-      padding-bottom: 22px;
+      padding-top: 18px;
+      padding-bottom: 18px;
       flex-wrap: wrap;
     }
 
@@ -226,15 +231,25 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--vh-ink-primary);
+      color: var(--vh-surface);
+    }
+
+    .firm-brand:focus-visible,
+    .firm-nav a:focus-visible,
+    .executive-hero a:focus-visible,
+    .executive-hero button:focus-visible {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: var(--vh-focus-ring-dark);
+      border-radius: var(--vh-radius);
     }
 
     .firm-wordmark {
       font-family: var(--vh-font-display);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 600;
       letter-spacing: -0.015em;
-      color: var(--vh-ink-primary);
+      color: var(--vh-surface);
     }
 
     .firm-nav {
@@ -245,17 +260,18 @@
     }
 
     .firm-nav a {
-      color: var(--vh-ink-primary);
+      color: var(--vh-seafoam);
       font-size: 0.9375rem;
       font-weight: 500;
       text-decoration: none;
       padding: 4px 0;
       border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
     }
 
     .firm-nav a:hover {
-      color: var(--vh-accent-deep);
-      border-bottom-color: var(--vh-accent-teal);
+      color: var(--vh-surface);
+      border-bottom-color: var(--vh-brass);
     }
 
     .btn-primary {
@@ -279,6 +295,40 @@
     .btn-primary:hover {
       background-color: var(--vh-ink-primary);
       border-color: var(--vh-ink-primary);
+      color: var(--vh-surface);
+    }
+
+    .btn-primary--hero {
+      border-color: #1A8484;
+    }
+
+    .btn-primary--hero:hover {
+      background-color: var(--vh-channel-teal);
+      border-color: var(--vh-seafoam);
+      color: var(--vh-surface);
+    }
+
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--vh-surface);
+      border: 1px solid rgba(228, 241, 242, 0.45);
+      border-radius: var(--vh-radius);
+      padding: 12px 22px;
+      font-family: var(--vh-font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: rgba(228, 241, 242, 0.1);
+      border-color: var(--vh-surface);
       color: var(--vh-surface);
     }
 
@@ -306,70 +356,102 @@
       color: var(--vh-ink-primary);
     }
 
-    /* Broadsheet Hero: Oversized Display Above Wide Framed Media */
-    .broadsheet-hero {
-      padding: clamp(44px, 6vw, 76px) 0 48px;
+    /* Executive Maritime Navy Hero: 2-Column Architectural Split Above the Fold */
+    .executive-hero {
+      background:
+        radial-gradient(circle at 82% 24%, rgba(19, 93, 102, 0.28) 0%, rgba(11, 28, 44, 0) 56%),
+        var(--vh-navy-deep);
+      color: var(--vh-ivory);
+      padding: clamp(36px, 4.2vw, 56px) 0 clamp(44px, 4.8vw, 64px);
     }
 
-    .broadsheet-hero__title {
-      font-family: var(--vh-font-display);
-      font-size: clamp(2.65rem, 5.2vw, 4.4rem);
-      font-weight: 500;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      color: var(--vh-ink-primary);
-      margin: 0;
-      max-width: 19ch;
-    }
-
-    .broadsheet-hero__subgrid {
+    .executive-hero__grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: end;
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--vh-border);
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
     }
 
-    .broadsheet-hero__lead {
-      margin: 0;
-      font-size: 1.125rem;
-      line-height: 1.6;
-      color: var(--vh-ink-secondary);
-      max-width: 58ch;
+    .executive-hero__rule {
+      width: 56px;
+      height: 2px;
+      background-color: var(--vh-brass);
+      margin-bottom: 18px;
     }
 
-    .broadsheet-hero__actions {
+    .executive-hero__kicker {
+      font-family: var(--vh-font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vh-seafoam);
+      margin: 0 0 14px;
+    }
+
+    .executive-hero__title {
+      font-family: var(--vh-font-display);
+      font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      color: var(--vh-surface);
+      margin: 0 0 22px;
+      max-width: 16ch;
+    }
+
+    .executive-hero__lead {
+      margin: 0 0 28px;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: #DCE6EC;
+      max-width: 48ch;
+    }
+
+    .executive-hero__actions {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .broadsheet-hero__frame {
-      margin-top: 36px;
-      background-color: var(--vh-surface);
-      border: 1px solid var(--vh-border);
-      border-radius: var(--vh-radius);
-      padding: 10px;
+    .executive-hero__pillars {
+      display: flex;
+      align-items: center;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(228, 241, 242, 0.16);
+      font-family: var(--vh-font-mono);
+      font-size: 0.75rem;
+      color: var(--vh-seafoam);
     }
 
-    .broadsheet-hero__frame img {
+    .executive-hero__frame {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(198, 160, 82, 0.36);
+      border-radius: var(--vh-radius);
+      padding: 8px;
+    }
+
+    .executive-hero__frame img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 3 / 2;
+      max-height: 490px;
       object-fit: cover;
-      border-radius: 3px;
+      object-position: center;
+      border-radius: 2px;
     }
 
     /* Maritime Slate -> Channel Teal Band */
     .maritime-band {
       background: var(--vh-gradient-maritime);
+      border-top: 1px solid rgba(228, 241, 242, 0.14);
       color: var(--vh-surface);
-      padding: 44px 0;
+      padding: 40px 0;
     }
 
     .ledger-strip {
@@ -483,7 +565,88 @@
       white-space: nowrap;
     }
 
-    /* Attorney Leadership Directory (Editorial 2x2 Flat Table Grid) */
+    /* Attorney Leadership Feature + Directory */
+    .leadership-feature {
+      background-color: var(--vh-surface);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .leadership-feature__media {
+      background-color: var(--vh-ground);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 6px;
+    }
+
+    .leadership-feature__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 3px;
+    }
+
+    .editorial-brass-rule {
+      width: 44px;
+      height: 2px;
+      background-color: var(--vh-brass);
+      margin-bottom: 16px;
+    }
+
+    .leadership-feature__body h3,
+    .appellate-split__body h3 {
+      font-family: var(--vh-font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--vh-ink-primary);
+      margin: 0 0 14px;
+    }
+
+    .leadership-feature__body p,
+    .appellate-split__body p {
+      margin: 0 0 18px;
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      color: var(--vh-ink-secondary);
+    }
+
+    .leadership-feature__metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--vh-border);
+    }
+
+    .leadership-feature__metric-title {
+      font-family: var(--vh-font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--vh-accent-deep);
+      margin: 0 0 4px;
+    }
+
+    .leadership-feature__metric-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--vh-ink-primary);
+    }
+
     .partner-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -544,6 +707,62 @@
       font-size: 0.75rem;
       color: var(--vh-ink-secondary);
       margin: 0;
+    }
+
+    /* Appellate Practice & Insights Editorial Split */
+    .appellate-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.16fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 52px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--vh-border);
+    }
+
+    .appellate-split__media {
+      background-color: var(--vh-ground);
+      border: 1px solid var(--vh-border);
+      border-radius: var(--vh-radius);
+      padding: 8px;
+    }
+
+    .appellate-split__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 3px;
+    }
+
+    .insight-briefs {
+      border-top: 1px solid var(--vh-ink-primary);
+      margin-top: 20px;
+    }
+
+    .insight-brief {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--vh-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .insight-brief__title {
+      font-family: var(--vh-font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--vh-ink-primary);
+      margin: 0;
+    }
+
+    .insight-brief__slug {
+      font-family: var(--vh-font-mono);
+      font-size: 0.75rem;
+      color: var(--vh-accent-deep);
     }
 
     /* FAQ Accordion */
@@ -1170,7 +1389,9 @@
     }
 
     @media (max-width: 960px) {
-      .broadsheet-hero__subgrid,
+      .executive-hero__grid,
+      .leadership-feature,
+      .appellate-split,
       .ledger-strip,
       .partner-grid,
       .faq-grid,
@@ -1179,10 +1400,6 @@
       .legacy-hero-box,
       .legacy-two-col {
         grid-template-columns: 1fr;
-      }
-
-      .broadsheet-hero__actions {
-        justify-content: flex-start;
       }
 
       .practice-row {
@@ -1253,42 +1470,61 @@
         font-size: 0.875rem;
       }
 
-      .broadsheet-hero {
+      .executive-hero {
         padding: 28px 0 36px;
       }
 
-      .broadsheet-hero__title {
-        font-size: clamp(2rem, 8.2vw, 2.5rem);
+      .executive-hero__title {
+        font-size: clamp(1.95rem, 7.8vw, 2.45rem);
         max-width: 100%;
         overflow-wrap: break-word;
       }
 
-      .broadsheet-hero__subgrid {
-        gap: 20px;
-        margin-top: 20px;
-        padding-top: 18px;
-      }
-
-      .broadsheet-hero__lead {
+      .executive-hero__lead {
         font-size: 1rem;
+        margin-bottom: 22px;
       }
 
-      .broadsheet-hero__actions {
+      .executive-hero__actions {
         width: 100%;
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
       }
 
-      .broadsheet-hero__actions .btn-primary,
-      .broadsheet-hero__actions .btn-secondary {
+      .executive-hero__actions .btn-primary,
+      .executive-hero__actions .btn-outline-dark {
         width: 100%;
         text-align: center;
       }
 
-      .broadsheet-hero__frame {
-        margin-top: 24px;
+      .executive-hero__pillars {
+        margin-top: 22px;
+        gap: 6px 14px;
+      }
+
+      .executive-hero__frame {
         padding: 6px;
+      }
+
+      .leadership-feature {
+        padding: 18px;
+        gap: 22px;
+      }
+
+      .leadership-feature__metrics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .appellate-split {
+        gap: 24px;
+        margin-bottom: 36px;
+        padding-bottom: 36px;
+      }
+
+      .insight-brief__slug {
+        overflow-wrap: anywhere;
       }
 
       .editorial-section {
@@ -1400,7 +1636,7 @@
           <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
         </svg>
         <span class="specimen-bar__label">Vanguard &amp; Hale LLP</span>
-        <span class="specimen-bar__tag">Fictional Concept Specimen</span>
+        <span class="specimen-bar__tag">Concept Brand-Refresh Specimen (Fictional Firm)</span>
       </div>
       <div class="mode-switcher" role="tablist" aria-label="WordPress rebrand preview mode">
         <button class="mode-btn" id="tab-after" role="tab" tabindex="0" aria-selected="true" aria-controls="panel-after" data-mode="after" type="button">After: Refreshed Brand</button>
@@ -1418,9 +1654,9 @@
       <div class="container firm-header__inner">
         <a href="#panel-after" class="firm-brand" aria-label="Vanguard and Hale LLP Home">
           <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="8" fill="#0E2433" />
-            <rect x="0" y="56" width="64" height="8" fill="#0E6E6E" />
-            <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="7" fill="#0E2433" stroke="#C6A052" stroke-width="2" />
+            <rect x="2" y="54" width="60" height="8" rx="2" fill="#0E6E6E" />
+            <text x="32" y="39" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#FFFFFF" letter-spacing="1">VH</text>
           </svg>
           <span class="firm-wordmark">Vanguard &amp; Hale</span>
         </a>
@@ -1433,19 +1669,28 @@
       </div>
     </header>
 
-    <!-- Editorial Broadsheet Hero: Oversized Display Above Wide Framed Photo -->
-    <section class="broadsheet-hero" id="firm-overview">
+    <!-- Executive Deep Maritime Navy Hero: 2-Column Architectural Split -->
+    <section class="executive-hero" id="firm-overview">
       <div class="container">
-        <h1 class="broadsheet-hero__title">Commercial and appellate counsel built for complex disputes.</h1>
-        <div class="broadsheet-hero__subgrid">
-          <p class="broadsheet-hero__lead">Vanguard &amp; Hale LLP is a fictional commercial litigation and appellate practice illustrating a staging-first WordPress brand refresh: refined broadsheet typography, maritime slate and coastal teal tokens, and WCAG AAA contrast applied with zero changes to existing permalinks or navigation.</p>
-          <div class="broadsheet-hero__actions">
-            <a href="#practice-areas" class="btn-primary">Review Practice Index</a>
-            <button type="button" class="btn-secondary" data-jump-mode="handoff">Inspect WCAG &amp; Staging QA</button>
+        <div class="executive-hero__grid">
+          <div class="executive-hero__copy">
+            <div class="executive-hero__rule" aria-hidden="true"></div>
+            <p class="executive-hero__kicker">Commercial Litigation &amp; Appellate Counsel</p>
+            <h1 class="executive-hero__title">Commercial and appellate counsel built for complex disputes.</h1>
+            <p class="executive-hero__lead">Trial and appellate representation for boards, financial institutions, and founders facing high-stakes commercial disputes.</p>
+            <div class="executive-hero__actions">
+              <a href="#practice-areas" class="btn-primary btn-primary--hero">Review Practice Index</a>
+              <button type="button" class="btn-outline-dark" data-jump-mode="handoff">Inspect Staging &amp; WCAG QA</button>
+            </div>
+            <div class="executive-hero__pillars">
+              <span>State &amp; Federal Circuits</span>
+              <span>Trial &amp; Post-Verdict Strategy</span>
+              <span>Board &amp; Committee Counsel</span>
+            </div>
           </div>
-        </div>
-        <div class="broadsheet-hero__frame">
-          <img src="./assets/vanguard-hale-office.jpg" alt="Architectural boardroom overlooking a calm coastal harbor through dark steel-mullioned windows" width="1600" height="900" />
+          <div class="executive-hero__frame">
+            <img src="./assets/vanguard-hale-office.jpg" alt="Architectural boardroom overlooking a calm coastal harbor through dark steel-mullioned windows" width="1264" height="848" />
+          </div>
         </div>
       </div>
     </section>
@@ -1523,6 +1768,26 @@
           <h2>Practice Leadership</h2>
           <span class="section-head__slug">Preserved route: /attorneys/ (Fictional profiles)</span>
         </div>
+        <div class="leadership-feature">
+          <div class="leadership-feature__media">
+            <img src="./assets/vanguard-hale-partners.jpg" alt="Senior managing partners conferring beside floor-to-ceiling windows overlooking the coastal harbor" width="1200" height="896" />
+          </div>
+          <div class="leadership-feature__body">
+            <div class="editorial-brass-rule" aria-hidden="true"></div>
+            <h3>Senior partners lead every brief, hearing, and oral argument.</h3>
+            <p>High-stakes litigation rewards early strategic discipline. Managing partners Eleanor Vance and Marcus Hale work directly alongside practice chairs from initial pleadings through appellate argument, keeping trial strategy and record preservation aligned.</p>
+            <div class="leadership-feature__metrics">
+              <div>
+                <p class="leadership-feature__metric-title">Trial Command</p>
+                <p class="leadership-feature__metric-desc">Multi-jurisdictional commercial dockets and bench trials.</p>
+              </div>
+              <div>
+                <p class="leadership-feature__metric-title">Appellate Bench</p>
+                <p class="leadership-feature__metric-desc">State supreme courts and federal circuit panels.</p>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="partner-grid">
           <article class="partner-card">
             <div class="partner-monogram" aria-hidden="true">EV</div>
@@ -1564,9 +1829,37 @@
       </div>
     </section>
 
-    <!-- Structured FAQ Accordion -->
+    <!-- Appellate Practice & Insights + Structured FAQ Accordion -->
     <section class="editorial-section editorial-section--white" id="insights-faq">
       <div class="container">
+        <div class="section-head">
+          <h2>Appellate Practice &amp; Insights</h2>
+          <span class="section-head__slug">Preserved route: /insights/</span>
+        </div>
+        <div class="appellate-split">
+          <div class="appellate-split__body">
+            <div class="editorial-brass-rule" aria-hidden="true"></div>
+            <h3>Briefing discipline grounded in appellate record craft.</h3>
+            <p>Our appellate research desk partners with trial teams well before judgment enters, auditing dispositive motions, jury instructions, and statutory preservation so critical rulings withstand scrutiny on review.</p>
+            <div class="insight-briefs">
+              <article class="insight-brief">
+                <h4 class="insight-brief__title">Preserving Contractual Damages Issues Before Summary Judgment</h4>
+                <span class="insight-brief__slug">/insights/preserving-damages-summary-judgment/</span>
+              </article>
+              <article class="insight-brief">
+                <h4 class="insight-brief__title">Circuit Splits on Cross-Border Arbitral Award Enforcement</h4>
+                <span class="insight-brief__slug">/insights/cross-border-arbitral-enforcement/</span>
+              </article>
+              <article class="insight-brief">
+                <h4 class="insight-brief__title">Special Committee Privilege Protections in Derivative Inquiries</h4>
+                <span class="insight-brief__slug">/insights/special-committee-privilege/</span>
+              </article>
+            </div>
+          </div>
+          <div class="appellate-split__media">
+            <img src="./assets/vanguard-hale-library.jpg" alt="Sunlit walnut and limestone appellate law library overlooking the coastal harbor" width="1376" height="768" />
+          </div>
+        </div>
         <div class="faq-grid">
           <div class="faq-intro">
             <h2>Rebrand &amp; Continuity Questions</h2>
